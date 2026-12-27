@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tuzak mı, güvenli mi?</title>
+<meta name="claude:search" content="Yaşlı yetişkinler için dolandırıcılık farkındalık oyunu. Örnek SMS ve aramalar için güvenli ya da tuzak seçilir, açıklama ve puan gösterilir. Büyük yazılı, sade bir sayfa.">
+<style>
+:root{--bg:#eef3f2;--kart:#fff;--yazi:#14302e;--vurgu:#0b6b63;--ustu:#fff;--iyi:#d9f2df;--kotu:#fbe0dc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1e1d;--kart:#18302e;--yazi:#eaf4f2;--vurgu:#6fd0c4;--ustu:#06211e;--iyi:#1d4a2c;--kotu:#55261f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1e1d;--kart:#18302e;--yazi:#eaf4f2;--vurgu:#6fd0c4;--ustu:#06211e;--iyi:#1d4a2c;--kotu:#55261f}
+body{margin:0;background:var(--bg);color:var(--yazi);font:22px/1.55 system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:1.25rem}
+h1{font-size:2rem;line-height:1.2}
+.mesaj{background:var(--kart);border:2px solid var(--vurgu);border-radius:1.2rem 1.2rem 1.2rem .2rem;padding:1.1rem}
+button{font:inherit;font-weight:700;width:100%;min-height:3.6rem;margin-top:.8rem;border:2px solid var(--vurgu);border-radius:.7rem;background:var(--kart);color:var(--yazi);cursor:pointer}
+button.ana{background:var(--vurgu);color:var(--ustu)}
+button:disabled{opacity:.55;cursor:default}
+.sonuc{border-radius:.7rem;padding:1rem;margin-top:1rem}
+</style>
+</head>
+<body>
+<main id="m" aria-live="polite"></main>
+<script>
+const S=[
+["SMS","PTT: Kargonuz adres eksikliği nedeniyle bekletiliyor. 24 saat içinde ücret ödeyin: ptt-kargo-odeme.example",1,"Acele ettiriyor, bağlantıdan ödeme istiyor. Bağlantıya dokunmayın, takibi resmi siteden yapın."],
+["Telefon araması","“Ben savcıyım. Adınız bir suça karıştı. Paranızı güvene almak için size vereceğimiz hesaba gönderin.”",1,"Savcı ya da polis telefonla para istemez. Kapatın ve 112’yi arayın."],
+["Siz aradınız","Kartınızın arkasındaki numarayı aradınız. Görevli, son harcamanızı tanıyıp tanımadığınızı soruyor.",0,"Numarayı kendiniz, güvenilir bir yerden aldınız. Yine de şifrenizi kimseye söylemeyin."],
+["WhatsApp","“Anne telefonum bozuldu, bu yeni numaram. Acil 5.000 TL gönderir misin?”",1,"Yeni numaradan acil para isteniyor. Göndermeden önce çocuğunuzu eski numarasından arayın."],
+["SMS","Eczaneniz: İlacınız hazır. Müsait olduğunuzda uğrayabilirsiniz.",0,"Para, şifre ya da bağlantı istemiyor. Emin değilseniz eczanenizi arayın."],
+["Telefon araması","“Bankadan arıyorum. İşlemi iptal etmek için telefonunuza gelen kodu okuyun.”",1,"SMS kodu anahtar gibidir. Kimseyle paylaşmayın, kapatıp bankanızı kendiniz arayın."]];
+const m=document.getElementById("m");let i=-1,p=0;
+function ekran(h){m.innerHTML=h;scrollTo(0,0)}
+function basla(){i=-1;p=0;ekran(`<h1>Tuzak mı, güvenli mi?</h1><p>Size 6 örnek mesaj ve arama göstereceğiz. Her biri için bir düğmeye dokunun. Süre yok, acele etmeyin. Sizden hiçbir kişisel bilgi istenmez.</p><button class="ana" onclick="sonraki()">Başla</button>`)}
+function sonraki(){i++;if(i==S.length)return bitir();const s=S[i];ekran(`<p>Örnek ${i+1} / ${S.length}: ${s[0]}</p><div class="mesaj">${s[1]}</div><button class="c" onclick="sec(1)">⚠️ Tuzak</button><button class="c" onclick="sec(0)">✅ Güvenli</button><div id="r"></div>`)}
+function sec(x){const s=S[i],d=x==s[2];if(d)p++;document.querySelectorAll(".c").forEach(b=>b.disabled=true);document.getElementById("r").innerHTML=`<div class="sonuc" style="background:var(${d?"--iyi":"--kotu"})"><b>${d?"Doğru.":"Bu sefer olmadı."} Bu ${s[2]?"bir tuzak":"güvenli görünüyor"}.</b><br>${s[3]}</div><button class="ana" onclick="sonraki()">Devam et</button>`;document.getElementById("r").scrollIntoView({block:"nearest"})}
+function bitir(){ekran(`<h1>${S.length} sorudan ${p} doğru</h1><p>Aklınızda tutacağınız üç adım:</p><div class="mesaj"><b>Durun.</b> Acele ettiren mesaja hemen uymayın.<br><b>Kapatın.</b> Şifre, kod ya da para istenirse konuşmayı bitirin.<br><b>Sorun.</b> Yakınınızı ya da kurumu bildiğiniz numaradan arayın.</div><p>Para veya bilgi verdiyseniz hemen bankanızı arayın ve polise ya da savcılığa başvurun.</p><button class="ana" onclick="basla()">Yeniden dene</button>`)}
+basla();
+</script>
+</body>
+</html>
